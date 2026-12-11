@@ -4,7 +4,7 @@ This project reads a royal cartouche from a photograph of a hieroglyphic inscrip
 
 ## Demo and video
 
-Live demo: [add link here](#).
+**[Showcase page](https://mahmoud15-9-hieroglyph-cartouche-reader.static.hf.space)**.
 
 Explainer video: [Translating hieroglyphs using AI](https://youtu.be/0jjeC9MCh3U).
 
