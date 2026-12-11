@@ -42,6 +42,15 @@ Planned work:
 
 ## How to run it
 
+### Run the demo locally
+
+    pip install -r demo/streamlit/requirements.txt
+    streamlit run demo/streamlit/app.py
+
+The app downloads the two checkpoints on first run and needs no dataset.
+
+### Run the pipeline locally
+
 The pipeline scripts are modifications of YOLOv5's `detect.py`. Clone [Ultralytics YOLOv5](https://github.com/ultralytics/yolov5), install its dependencies, and copy the contents of [02-hieroglyph-recognition-and-translation/pipeline/](02-hieroglyph-recognition-and-translation/pipeline/) into the YOLOv5 checkout root. Keep that checkout root on Python's import path for the upstream `models` and `utils` modules.
 
 Download the stage-1 checkpoint from [pipeline/runs/train/exp7/weights/best.pt](02-hieroglyph-recognition-and-translation/pipeline/runs/train/exp7/weights/best.pt) to `runs/train/exp7/weights/best.pt` in the YOLOv5 checkout. Download the stage-2 checkpoint from [pipeline/runs/train/exp8/weights/best.pt](02-hieroglyph-recognition-and-translation/pipeline/runs/train/exp8/weights/best.pt) to `runs/train/exp8/weights/best.pt`.

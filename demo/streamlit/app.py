@@ -110,9 +110,14 @@ else:
             st.image(crop, caption="Detected cartouche")
         else:
             groups = order_signs(result)
-            reading = " ".join(g["label"] for g in groups)
-            name = re.sub(r"[^A-Za-z]", "", reading)
-            st.subheader("Royal name: " + name.upper() if name else "Signs detected")
+            non_phonetic = {"Ruler of", "Heliopolis"}
+            titles = [g["label"] for g in groups if g["label"] in non_phonetic]
+            phonetic = [g["label"] for g in groups if g["label"] not in non_phonetic]
+            reading = " · ".join(g["label"] for g in groups)
+            name = re.sub(r"[^A-Za-z]", "", "".join(phonetic)).upper()
+            st.subheader("Royal name: " + name if name else "Signs detected")
+            if titles:
+                st.caption("Titles and epithets in the cartouche: " + ", ".join(titles))
             col1, col2 = st.columns(2)
             with col1:
                 st.image(crop, caption="Detected cartouche")
