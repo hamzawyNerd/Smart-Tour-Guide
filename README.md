@@ -2,6 +2,8 @@
 
 This project reads a royal cartouche from a photograph of a hieroglyphic inscription and reconstructs the royal name. It is part of the Smart Tour Guide graduation project at Kafrelsheikh University and is the author's main research direction.
 
+**Scope of this repository.** Smart Tour Guide is a six-module graduation project built by a team. This repository documents the whole system. The hieroglyph module is the author's own work and the subject of this page and of his ongoing research; the other five modules are included for completeness and described briefly at the end.
+
 ## Demo and video
 
 **[Showcase page](https://mahmoud15-9-hieroglyph-cartouche-reader.static.hf.space)**.
