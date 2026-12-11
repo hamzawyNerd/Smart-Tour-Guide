@@ -1,0 +1,15 @@
+Smart Tour Guide data, trained weights, and media
+
+The project data, trained weights, and media in this repository are licensed
+under the Creative Commons Attribution 4.0 International License (CC BY 4.0),
+except where an asset or third-party component states otherwise. The
+detection pipeline code is licensed separately; see LICENSE-CODE.
+
+You are free to share and adapt the material for any purpose, provided you
+give appropriate credit, link to the license, and indicate if changes were
+made. The full license terms are available at:
+
+https://creativecommons.org/licenses/by/4.0/legalcode
+
+Some included assets or third-party components may be subject to separate
+terms. Retain their notices and check their applicable licenses before reuse.
