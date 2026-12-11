@@ -6,7 +6,7 @@ from pathlib import Path
 
 import streamlit as st
 from PIL import Image
-import yolov5
+import torch
 
 RAW = ("https://raw.githubusercontent.com/hamzawyNerd/Smart-Tour-Guide/main/"
        "02-hieroglyph-recognition-and-translation/pipeline/runs/train")
@@ -21,10 +21,21 @@ def _fetch(url, dest):
     return str(path)
 
 
+_orig_load = torch.load
+
+
+def _load(*args, **kwargs):
+    kwargs.setdefault("weights_only", False)
+    return _orig_load(*args, **kwargs)
+
+
+torch.load = _load
+
+
 @st.cache_resource(show_spinner="Loading the two models...")
 def load_models():
-    m1 = yolov5.load(_fetch(STAGE1_URL, "/tmp/stage1_cartouche.pt"))
-    m2 = yolov5.load(_fetch(STAGE2_URL, "/tmp/stage2_glyphs.pt"))
+    m1 = torch.hub.load("ultralytics/yolov5:v7.0", "custom", path=_fetch(STAGE1_URL, "/tmp/stage1_cartouche.pt"), source="github", trust_repo=True)
+    m2 = torch.hub.load("ultralytics/yolov5:v7.0", "custom", path=_fetch(STAGE2_URL, "/tmp/stage2_glyphs.pt"), source="github", trust_repo=True)
     for m in (m1, m2):
         m.conf = 0.25
         m.iou = 0.45
