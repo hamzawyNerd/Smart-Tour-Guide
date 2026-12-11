@@ -1,0 +1,6 @@
+torch
+torchvision
+git+https://github.com/ultralytics/yolov5
+streamlit
+pillow
+numpy
