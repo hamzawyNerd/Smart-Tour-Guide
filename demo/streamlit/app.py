@@ -77,10 +77,10 @@ st.write(
     "the royal name. Part of the Smart Tour Guide graduation project."
 )
 
-uploaded = st.file_uploader("Upload a photo of a cartouche", type=["jpg", "jpeg", "png"])
+uploaded = st.file_uploader("Upload a photo of a hieroglyphic inscription (the cartouche will be found automatically)", type=["jpg", "jpeg", "png"])
 
 if uploaded is None:
-    st.info("Upload an image to run the pipeline.")
+    st.info("Upload a photo of the inscription to run the pipeline.")
 else:
     pil = Image.open(uploaded).convert("RGB")
     stage1, stage2 = load_models()

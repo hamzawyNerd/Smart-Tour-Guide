@@ -10,7 +10,7 @@ This project reads a royal cartouche from a photograph of a hieroglyphic inscrip
 
 Explainer video: [Translating hieroglyphs using AI](https://youtu.be/0jjeC9MCh3U).
 
-Demo app: [demo/app.py](demo/app.py).
+Live demo: https://smart-tour-guide-8hujrrforah9odnt7qi6dj.streamlit.app
 
 ## Results
 
