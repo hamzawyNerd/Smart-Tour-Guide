@@ -14,3 +14,4 @@ psutil
 opencv-python-headless
 gitpython
 ipython
+setuptools<81
