@@ -5,7 +5,7 @@ import urllib.request
 from pathlib import Path
 
 import streamlit as st
-from PIL import Image
+from PIL import Image, ImageDraw
 import torch
 
 RAW = ("https://raw.githubusercontent.com/hamzawyNerd/Smart-Tour-Guide/main/"
@@ -69,6 +69,16 @@ def order_signs(result, tolerance=8.0):
     return groups
 
 
+def draw_boxes(image, result):
+    out = image.copy()
+    draw = ImageDraw.Draw(out)
+    for row in result.xyxy[0].cpu().numpy().tolist():
+        x1, y1, x2, y2 = row[:4]
+        draw.rectangle([x1, y1, x2, y2], outline=(255, 60, 60), width=2)
+        draw.text((x1 + 2, max(0, y1 - 11)), result.names[int(row[5])], fill=(255, 60, 60))
+    return out
+
+
 st.set_page_config(page_title="Hieroglyphic cartouche reader", layout="centered")
 st.title("Hieroglyphic cartouche reader")
 st.write(
@@ -107,5 +117,5 @@ else:
             with col1:
                 st.image(crop, caption="Detected cartouche")
             with col2:
-                st.image(result.render()[0][:, :, ::-1], caption="Signs in reading order")
+                st.image(draw_boxes(crop, result), caption="Signs in reading order")
             st.write("Signs in reading order: " + reading)
